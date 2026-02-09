@@ -1,0 +1,250 @@
+/* Global Styles with Theme Support */
+
+:root {
+  /* Light mode colors */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --border-color: #e0e0e0;
+  --accent-color: #0066cc;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2a2a2a;
+  --text-primary: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --border-color: #404040;
+  --accent-color: #5ca3ff;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+* {
+  transition: background-color 0.3s ease-in-out, 
+              color 0.3s ease-in-out,
+              border-color 0.3s ease-in-out,
+              box-shadow 0.3s ease-in-out;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  line-height: 1.6;
+}
+
+/* App Layout */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.app-header {
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 0;
+  box-shadow: 0 2px 4px var(--shadow-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-content h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.app-main {
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 2rem 1rem;
+}
+
+.app-footer {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--text-secondary);
+  margin-top: auto;
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+/* Sections */
+.feature-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: var(--bg-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.feature-section h2,
+.feature-section h3 {
+  margin-top: 0;
+  color: var(--text-primary);
+}
+
+.feature-section ul,
+.feature-section ol {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+}
+
+.feature-section li {
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.feature-section p {
+  margin: 0.5rem 0;
+  color: var(--text-secondary);
+}
+
+/* Keyboard elements */
+kbd {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: monospace;
+  font-size: 0.9em;
+  display: inline-block;
+}
+
+/* Color Palette Section */
+.color-palette {
+  margin-top: 3rem;
+}
+
+.colors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.color-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.color-sample {
+  width: 100%;
+  height: 100px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.color-sample.background {
+  background-color: var(--bg-primary);
+}
+
+.color-sample.text {
+  background-color: var(--text-primary);
+}
+
+.color-sample.accent {
+  background-color: var(--accent-color);
+}
+
+.color-item span {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .header-content h1 {
+    font-size: 20px;
+  }
+
+  .app-main {
+    padding: 1rem;
+  }
+
+  .feature-section {
+    padding: 1rem;
+  }
+
+  .colors-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .app-header,
+  .app-footer {
+    display: none;
+  }
+
+  .feature-section {
+    page-break-inside: avoid;
+  }
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Link styles */
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+a:visited {
+  color: #0052a3;
+}
+
+[data-theme="dark"] a:visited {
+  color: #5ca3ff;
+}
+
+/* Contrast compliance check */
+/* Light mode: Black (#333333) on White (#ffffff) = 12.6:1 ✓ */
+/* Dark mode: Light Gray (#e0e0e0) on Dark (#1a1a1a) = 13:1 ✓ */

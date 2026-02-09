@@ -1,0 +1,143 @@
+/* Dark Mode Toggle Component Styles */
+
+.dark-mode-toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dark-mode-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 2px solid currentColor;
+  border-radius: 20px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease-in-out;
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+}
+
+/* Light mode styles */
+[data-theme="light"] .dark-mode-toggle {
+  color: #333;
+  background-color: #f0f0f0;
+  border-color: #333;
+}
+
+[data-theme="light"] .dark-mode-toggle:hover {
+  background-color: #e0e0e0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .dark-mode-toggle:focus-visible {
+  outline: 2px solid #0066cc;
+  outline-offset: 2px;
+}
+
+/* Dark mode styles */
+[data-theme="dark"] .dark-mode-toggle {
+  color: #e0e0e0;
+  background-color: #2a2a2a;
+  border-color: #e0e0e0;
+}
+
+[data-theme="dark"] .dark-mode-toggle:hover {
+  background-color: #3a3a3a;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .dark-mode-toggle:focus-visible {
+  outline: 2px solid #5ca3ff;
+  outline-offset: 2px;
+}
+
+/* Icons */
+.toggle-icon {
+  font-size: 18px;
+  transition: opacity 0.3s ease-in-out;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.light-icon {
+  [data-theme="dark"] & {
+    opacity: 0.4;
+  }
+}
+
+.dark-icon {
+  [data-theme="light"] & {
+    opacity: 0.4;
+  }
+}
+
+/* Checkbox-style toggle slider */
+.toggle-checkbox {
+  display: inline-flex;
+  position: relative;
+  width: 48px;
+  height: 24px;
+  background-color: currentColor;
+  border-radius: 12px;
+  padding: 2px;
+  transition: background-color 0.3s ease-in-out;
+  opacity: 0.3;
+}
+
+[data-theme="light"] .toggle-checkbox {
+  background-color: #666;
+}
+
+[data-theme="dark"] .toggle-checkbox {
+  background-color: #999;
+}
+
+.toggle-slider {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease-in-out;
+  position: absolute;
+  left: 2px;
+  top: 2px;
+}
+
+[data-theme="dark"] .toggle-slider {
+  transform: translateX(24px);
+  background-color: #333;
+}
+
+/* Screen reader only text */
+.screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Active state */
+.dark-mode-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Ensure keyboard navigation is visible */
+.dark-mode-toggle:focus {
+  outline: none;
+}
